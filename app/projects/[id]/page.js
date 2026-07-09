@@ -19,8 +19,18 @@ export default function ProjectDetailPage() {
 
   return (
     <>
-      <div className={`bg-gradient-to-br ${project.theme} text-white`}>
-        <div className="container-page py-12 md:py-16">
+      <div className={`relative overflow-hidden bg-gradient-to-br ${project.theme} text-white`}>
+        {project.image && (
+          <>
+            <img
+              src={project.image}
+              alt={project.title}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-navy/70" />
+          </>
+        )}
+        <div className="container-page relative py-12 md:py-16">
           <div className="flex items-center gap-2 text-[13px] font-bold text-cyan">
             <Link href="/projects" className="hover:underline">
               프로젝트(P)

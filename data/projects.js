@@ -12,6 +12,7 @@ export const projects = [
     status: '진행중',
     progress: 45,
     theme: 'from-[#1F3A63] to-[#0A1F44]',
+    image: '/imgs/자임추모공원.jpg',
     summary:
       '오랜 기간 방치된 자임추모공원 유휴부지를 지역 문화·추모 공간으로 정상화하는 프로젝트입니다.',
     overview:
@@ -35,6 +36,7 @@ export const projects = [
     status: '기획중',
     progress: 30,
     theme: 'from-[#0d5f8f] to-[#103a6b]',
+    image: '/imgs/왕궁생태아레나.jpg',
     summary: '왕궁면 일원의 생태자원을 활용한 복합 생태 아레나 조성을 기획하고 있습니다.',
     overview:
       '왕궁면 생태자원 조사를 바탕으로 체험·교육·관광이 결합된 복합 아레나 조성을 기획합니다. 현장답사와 전문가 자문 수집을 진행 중입니다.',
@@ -56,6 +58,7 @@ export const projects = [
     status: '설계중',
     progress: 20,
     theme: 'from-[#0d7d8f] to-[#0A1F44]',
+    image: '/imgs/기업sto프로젝트.jpg',
     summary: '지역 우량기업의 유·무형 자산을 STO(토큰증권)로 유동화하는 금융모델을 설계합니다.',
     overview:
       '전북 소재 우량기업의 자산을 토큰증권(STO)으로 발행하여 자금을 조달하는 구조를 설계합니다. KB은행 등 금융기관과 STO 구조 검토 미팅을 진행했습니다.',
@@ -109,6 +112,7 @@ export const projects = [
     status: '진행중',
     progress: 40,
     theme: 'from-[#0A1F44] to-[#00AEEF]',
+    image: '/imgs/새만금 자산주권프로젝트.jpg',
     summary: '새만금 개발 자산에 대한 지역 주권 확보와 자산순환 모델을 구축합니다.',
     overview:
       '새만금 재생에너지·산업용지 자산의 지역 환원 구조를 설계하고, PEPC 기반 자산순환 모델을 구축합니다. 새만금 전문가 간담회를 진행했습니다.',
@@ -130,6 +134,7 @@ export const projects = [
     status: '협의중',
     progress: 15,
     theme: 'from-[#22C55E] to-[#0A1F44]',
+    image: '/imgs/새만금 농생명용지.jpg',
     summary: '새만금 농생명용지 개발과 첨단 농업 클러스터 조성을 협의합니다.',
     overview: '새만금 농생명용지에 첨단 스마트팜·농생명 산업 클러스터를 조성하기 위한 관계기관 협의를 진행 중입니다.',
     tags: ['새만금', '농생명', '스마트팜'],
@@ -146,6 +151,7 @@ export const projects = [
     status: '기획중',
     progress: 25,
     theme: 'from-[#6474BB] to-[#0A1F44]',
+    image: '/imgs/도시재생혁신도시프로젝트.jpg',
     summary: '혁신도시 유휴부지 도시재생과 정주여건 개선을 기획합니다.',
     overview: '혁신도시 내 유휴부지를 활용한 정주여건 개선 및 복합 생활 인프라 조성을 기획하고 있습니다.',
     tags: ['도시재생', '혁신도시'],

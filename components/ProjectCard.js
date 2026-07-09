@@ -6,9 +6,18 @@ export default function ProjectCard({ project }) {
   return (
     <Link href={`/projects/${project.id}`} className="card group flex flex-col overflow-hidden">
       <div
-        className={`relative flex h-36 items-center justify-center bg-gradient-to-br ${project.theme}`}
+        className={`relative flex h-36 items-center justify-center overflow-hidden bg-gradient-to-br ${project.theme}`}
       >
-        <Building2 className="text-white/25" size={40} strokeWidth={1.5} />
+        {project.image ? (
+          <img
+            src={project.image}
+            alt={project.title}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        ) : (
+          <Building2 className="text-white/25" size={40} strokeWidth={1.5} />
+        )}
+        {project.image && <div className="absolute inset-0 bg-navy/20" />}
         <span className="absolute left-3 top-3 rounded-md bg-white/15 px-2 py-1 text-[11px] font-bold text-white backdrop-blur">
           {project.id}
         </span>

@@ -18,8 +18,18 @@ export default function BriefDetailPage({ params }) {
 
   return (
     <>
-      <div className={`bg-gradient-to-br ${brief.theme} text-white`}>
-        <div className="container-page py-12 md:py-16">
+      <div className={`relative overflow-hidden bg-gradient-to-br ${brief.theme} text-white`}>
+        {brief.image && (
+          <>
+            <img
+              src={brief.image}
+              alt={brief.title}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-navy/70" />
+          </>
+        )}
+        <div className="container-page relative py-12 md:py-16">
           <div className="flex items-center gap-2 text-[13px] font-bold text-cyan">
             <Link href="/briefs" className="hover:underline">
               브리프(B)
