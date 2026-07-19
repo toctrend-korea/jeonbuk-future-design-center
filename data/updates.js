@@ -1,5 +1,5 @@
 export const updates = [
-  { date: '2026.07.15', text: 'KB은행 STO 미팅 (STO 구조 검토)', status: '완료' },
+  { date: '2026.07.15', text: 'KB은행 STO 설계 (STO 구조 검토)', status: '완료' },
   { date: '2026.07.10', text: 'P001 법률자문 완료', status: '완료' },
   { date: '2026.07.05', text: 'P006 새만금 전문가 간담회', status: '진행중' },
   { date: '2026.06.28', text: 'P002 현장답사 및 자문수집', status: '예정' },
@@ -62,6 +62,6 @@ export const monthlyStatus = {
     { date: '2026.07.02', label: 'P002 현장답사' },
     { date: '2026.07.05', label: 'P006 전문가 간담회' },
     { date: '2026.07.10', label: 'P001 법률자문 완료' },
-    { date: '2026.07.15', label: 'KB은행 STO 미팅' },
+    { date: '2026.07.15', label: 'KB은행 STO 설계' },
   ],
 };

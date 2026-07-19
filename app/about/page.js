@@ -55,7 +55,11 @@ export default function AboutPage() {
       {/* 대표인사말 */}
       <section className="section-py bg-surface">
         <div className="container-page grid gap-10 md:grid-cols-[280px_1fr] md:items-center">
-          <div className="mx-auto h-56 w-44 rounded-xl bg-gradient-to-br from-[#1F3A63] to-[#0A1F44] md:mx-0" />
+          <img
+            src="/datas/센터장 김성수.jpg"
+            alt="전북미래설계센터장 김성수"
+            className="mx-auto h-56 w-44 rounded-xl object-cover object-top shadow-card md:mx-0"
+          />
           <div>
             <p className="eyebrow mb-2">Greeting</p>
             <h2 className="text-2xl font-bold text-navy">대표인사말</h2>
@@ -65,7 +69,7 @@ export default function AboutPage() {
               자임추모공원 정상화부터 새만금 자산주권 확보까지, 하나하나의 프로젝트가 지역이
               주도하는 지속가능한 미래의 토대가 되도록 최선을 다하겠습니다.
             </p>
-            <p className="mt-6 text-[14px] font-bold text-navy">전북미래설계센터장</p>
+            <p className="mt-6 text-[14px] font-bold text-navy">전북미래설계센터장 김성수</p>
           </div>
         </div>
       </section>

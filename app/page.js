@@ -3,14 +3,12 @@ import {
   ArrowRight,
   Lightbulb,
   TrendingUp,
-  Users,
   RefreshCw,
   Info,
   FolderKanban,
   FileText,
   PlayCircle,
   BarChart3,
-  UsersRound,
   Archive,
   MessageCircle,
 } from 'lucide-react';
@@ -38,10 +36,10 @@ const MISSION = [
     href: '/briefs',
   },
   {
-    icon: Users,
-    title: '전문가 자문',
-    desc: '금융·법률·행정 전문가 검토 및 자문',
-    href: '/experts',
+    icon: BarChart3,
+    title: '진행현황',
+    desc: '전북 프로젝트 추진 현황 한눈에 보기',
+    href: '/status',
   },
   {
     icon: RefreshCw,
@@ -57,7 +55,6 @@ const QUICK_LINKS = [
   { href: '/briefs', icon: FileText, title: '브리프(B)', desc: '5개 미래산업 브리프' },
   { href: '/briefings', icon: PlayCircle, title: '프로젝트 브리핑', desc: '영상으로 보는 프로젝트' },
   { href: '/status', icon: BarChart3, title: '진행현황', desc: '프로젝트 진행 상황' },
-  { href: '/experts', icon: UsersRound, title: '전문가 자문', desc: '금융·법률·행정 전문가' },
   { href: '/resources', icon: Archive, title: '자료실', desc: '보고서·보도자료' },
   { href: '/contact', icon: MessageCircle, title: '문의하기', desc: '연락 및 안내' },
 ];
@@ -192,7 +189,7 @@ export default function HomePage() {
 
       {/* Quick links */}
       <section className="border-t border-slate-100 bg-white py-10">
-        <div className="container-page grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+        <div className="container-page grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
           {QUICK_LINKS.map((q) => (
             <Link
               key={q.href}

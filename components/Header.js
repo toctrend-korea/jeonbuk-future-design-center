@@ -10,9 +10,7 @@ const NAV = [
   { href: '/briefs', label: '브리프(B)' },
   { href: '/briefings', label: '프로젝트 브리핑' },
   { href: '/status', label: '진행현황' },
-  { href: '/experts', label: '전문가 자문' },
   { href: '/resources', label: '자료실' },
-  { href: '/contact', label: '문의' },
 ];
 
 export default function Header() {
@@ -22,9 +20,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur">
       <div className="container-page flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy text-sm font-bold text-white">
-            전북
-          </span>
+          <img src="/imgs/logo.png" alt="전북미래설계센터 로고" className="h-9 w-9 rounded-lg object-contain" />
           <span className="leading-tight">
             <span className="block text-[15px] font-bold text-navy">전북미래설계센터</span>
             <span className="block text-[11px] font-medium text-slate-400">
