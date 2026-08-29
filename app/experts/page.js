@@ -1,13 +1,27 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Landmark, Scale, Building2, Factory } from 'lucide-react';
 import PageHero from '@/components/PageHero';
-import { expertFields, advisoryProcess, advisoryResults } from '@/data/experts';
-
-export const metadata = { title: '전문가 자문 | 전북미래설계센터' };
+import { expertFields, advisoryProcess, advisoryResults as initialAdvisoryResults } from '@/data/experts';
 
 const ICONS = { Landmark, Scale, Building2, Factory };
 
 export default function ExpertsPage() {
+  const [results, setResults] = useState(initialAdvisoryResults);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('admin_data_advisory_results');
+      if (saved) {
+        try {
+          setResults(JSON.parse(saved));
+        } catch (e) {}
+      }
+    }
+  }, []);
+
   return (
     <>
       <PageHero
@@ -22,7 +36,7 @@ export default function ExpertsPage() {
           <h2 className="mb-6 text-lg font-bold text-navy">전문가 소개</h2>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {expertFields.map((f) => {
-              const Icon = ICONS[f.icon];
+              const Icon = ICONS[f.icon] || Landmark;
               return (
                 <div key={f.field} className="card p-6">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -66,8 +80,8 @@ export default function ExpertsPage() {
         <div className="container-page">
           <h2 className="mb-6 text-lg font-bold text-navy">자문결과</h2>
           <ul className="divide-y divide-slate-100 rounded-xl border border-slate-100">
-            {advisoryResults.map((r) => (
-              <li key={r.title} className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+            {results.map((r, idx) => (
+              <li key={idx} className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <Link
                     href={`/projects/${r.project}`}

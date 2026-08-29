@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { notFound, useParams } from 'next/navigation';
 import Link from 'next/link';
 import { FileDown, AlertTriangle, CheckCircle2, Building2 } from 'lucide-react';
@@ -22,8 +22,22 @@ const OVERVIEW_LABELS = {
 
 export default function ProjectDetailPage() {
   const params = useParams();
-  const project = getProjectById(params.id?.toUpperCase());
+  const initialData = getProjectById(params.id?.toUpperCase());
+  const [project, setProject] = useState(initialData);
   const [tab, setTab] = useState(TABS[0]);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('admin_data_projects');
+      if (saved) {
+        try {
+          const list = JSON.parse(saved);
+          const found = list.find((p) => p.id?.toUpperCase() === params.id?.toUpperCase());
+          if (found) setProject(found);
+        } catch (e) {}
+      }
+    }
+  }, [params.id]);
 
   if (!project) return notFound();
 

@@ -1,3 +1,6 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -12,13 +15,14 @@ import {
   Archive,
   MessageCircle,
 } from 'lucide-react';
-import { projects, statusStyles } from '@/data/projects';
-import { briefs } from '@/data/briefs';
-import { updates, briefings } from '@/data/updates';
+import { projects as initialProjects } from '@/data/projects';
+import { briefs as initialBriefs } from '@/data/briefs';
+import { updates as initialUpdates, briefings as initialBriefings } from '@/data/updates';
 import ProjectCard from '@/components/ProjectCard';
 import BriefCard from '@/components/BriefCard';
 import VideoCard from '@/components/VideoCard';
 import ProgressBar from '@/components/ProgressBar';
+import StatusBadge from '@/components/StatusBadge';
 import UpdateList from '@/components/UpdateList';
 import SectionHeading from '@/components/SectionHeading';
 
@@ -49,21 +53,37 @@ const MISSION = [
   },
 ];
 
-const QUICK_LINKS = [
-  { href: '/about', icon: Info, title: '센터소개', desc: '비전과 미션' },
-  { href: '/projects', icon: FolderKanban, title: '프로젝트(P)', desc: '8개 핵심 프로젝트' },
-  { href: '/briefs', icon: FileText, title: '브리프(B)', desc: '5개 미래산업 브리프' },
-  { href: '/briefings', icon: PlayCircle, title: '프로젝트 브리핑', desc: '영상으로 보는 프로젝트' },
-  { href: '/status', icon: BarChart3, title: '진행현황', desc: '프로젝트 진행 상황' },
-  { href: '/resources', icon: Archive, title: '자료실', desc: '보고서·보도자료' },
-  { href: '/contact', icon: MessageCircle, title: '문의하기', desc: '연락 및 안내' },
-];
-
-const featuredProjects = projects.filter((p) =>
-  ['P001', 'P002', 'P003', 'P006', 'P007', 'P008'].includes(p.id)
-);
-
 export default function HomePage() {
+  const [projectList, setProjectList] = useState(initialProjects);
+  const [briefList, setBriefList] = useState(initialBriefs);
+  const [updateList, setUpdateList] = useState(initialUpdates);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const savedProj = localStorage.getItem('admin_data_projects');
+      const savedBriefs = localStorage.getItem('admin_data_briefs');
+      const savedUpd = localStorage.getItem('admin_data_updates');
+
+      if (savedProj) {
+        try {
+          setProjectList(JSON.parse(savedProj));
+        } catch (e) {}
+      }
+      if (savedBriefs) {
+        try {
+          setBriefList(JSON.parse(savedBriefs));
+        } catch (e) {}
+      }
+      if (savedUpd) {
+        try {
+          setUpdateList(JSON.parse(savedUpd));
+        } catch (e) {}
+      }
+    }
+  }, []);
+
+  const featuredProjects = projectList.slice(0, 6);
+
   return (
     <>
       {/* Hero */}
@@ -76,7 +96,6 @@ export default function HomePage() {
           loop
           playsInline
         />
-        {/* Dark overlay for readability */}
         <div className="absolute inset-0 bg-navy/75" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-navy/20" />
 
@@ -131,7 +150,7 @@ export default function HomePage() {
             <SectionHeading eyebrow="Status" title="프로젝트 진행현황" href="/status" />
             <div className="card p-5">
               <ul className="space-y-4">
-                {projects.map((p) => (
+                {projectList.slice(0, 8).map((p) => (
                   <li key={p.id}>
                     <div className="mb-1.5 flex items-center justify-between gap-2">
                       <Link
@@ -141,11 +160,12 @@ export default function HomePage() {
                         <span className="mr-1.5 font-bold text-primary">{p.id}</span>
                         {p.title}
                       </Link>
-                      <span className="shrink-0 text-[12px] font-bold text-slate-400">
-                        {p.progress}%
-                      </span>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <StatusBadge status={p.status} />
+                        <span className="text-[12px] font-bold text-slate-500">{p.progress}%</span>
+                      </div>
                     </div>
-                    <ProgressBar value={p.progress} status={p.status} size="sm" />
+                    <ProgressBar value={p.progress} status={p.status} />
                   </li>
                 ))}
               </ul>
@@ -158,51 +178,11 @@ export default function HomePage() {
       <section className="section-py bg-white">
         <div className="container-page">
           <SectionHeading eyebrow="Briefs" title="최신 브리프 (B)" href="/briefs" />
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            {briefs.map((b) => (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {briefList.slice(0, 3).map((b) => (
               <BriefCard key={b.id} brief={b} />
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Briefing videos + recent updates */}
-      <section className="section-py bg-surface">
-        <div className="container-page grid gap-10 lg:grid-cols-3">
-          <div className="lg:col-span-2">
-            <SectionHeading eyebrow="Briefing" title="프로젝트 브리핑 영상" href="/briefings" />
-            <div className="grid gap-4 sm:grid-cols-3">
-              {briefings.slice(0, 3).map((v) => (
-                <VideoCard key={v.id} video={v} />
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <SectionHeading eyebrow="Updates" title="최근 업데이트" href="/status" />
-            <div className="card p-5">
-              <UpdateList items={updates} />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Quick links */}
-      <section className="border-t border-slate-100 bg-white py-10">
-        <div className="container-page grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-          {QUICK_LINKS.map((q) => (
-            <Link
-              key={q.href}
-              href={q.href}
-              className="flex flex-col items-center gap-2 rounded-xl px-3 py-5 text-center transition hover:bg-surface"
-            >
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-navy/5 text-navy">
-                <q.icon size={20} strokeWidth={1.75} />
-              </span>
-              <span className="text-[13px] font-bold text-navy">{q.title}</span>
-              <span className="text-[11px] text-slate-400">{q.desc}</span>
-            </Link>
-          ))}
         </div>
       </section>
     </>

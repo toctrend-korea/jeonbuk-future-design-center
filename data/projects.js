@@ -1,9 +1,16 @@
 export const statusStyles = {
-  진행중: { bg: 'bg-green-50', text: 'text-green-600', bar: 'bg-green', dot: 'bg-green' },
-  기획중: { bg: 'bg-blue-50', text: 'text-primary', bar: 'bg-primary', dot: 'bg-primary' },
-  설계중: { bg: 'bg-cyan-50', text: 'text-cyan', bar: 'bg-cyan', dot: 'bg-cyan' },
-  협의중: { bg: 'bg-indigo-50', text: 'text-accent', bar: 'bg-accent', dot: 'bg-accent' },
+  진행중: { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200', bar: 'bg-emerald-500', dot: 'bg-emerald-500' },
+  기획중: { bg: 'bg-blue-50', text: 'text-blue-700', border: 'border-blue-200', bar: 'bg-blue-600', dot: 'bg-blue-600' },
+  설계중: { bg: 'bg-sky-50', text: 'text-sky-700', border: 'border-sky-200', bar: 'bg-sky-500', dot: 'bg-sky-500' },
+  협의중: { bg: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-200', bar: 'bg-indigo-600', dot: 'bg-indigo-600' },
 };
+
+export function getProgressColor(progress, status) {
+  if (progress >= 75) return { bar: 'bg-emerald-500', text: 'text-emerald-600', dot: 'bg-emerald-500' };
+  if (progress >= 50) return { bar: 'bg-amber-500', text: 'text-amber-600', dot: 'bg-amber-500' };
+  if (progress >= 25) return { bar: 'bg-sky-500', text: 'text-sky-600', dot: 'bg-sky-500' };
+  return { bar: 'bg-blue-600', text: 'text-blue-600', dot: 'bg-blue-600' };
+}
 
 const PIMG = '/datas/P이미지';
 const PSUM = '/datas/P Executive Summary';

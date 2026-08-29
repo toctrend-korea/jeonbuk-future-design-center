@@ -1,10 +1,24 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import PageHero from '@/components/PageHero';
 import VideoCard from '@/components/VideoCard';
-import { briefings } from '@/data/updates';
-
-export const metadata = { title: '프로젝트 브리핑 | 전북미래설계센터' };
+import { briefings as initialBriefings } from '@/data/updates';
 
 export default function BriefingsPage() {
+  const [briefingList, setBriefingList] = useState(initialBriefings);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('admin_data_briefings');
+      if (saved) {
+        try {
+          setBriefingList(JSON.parse(saved));
+        } catch (e) {}
+      }
+    }
+  }, []);
+
   return (
     <>
       <PageHero
@@ -16,7 +30,7 @@ export default function BriefingsPage() {
       <section className="section-py bg-white">
         <div className="container-page">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {briefings.map((v) => (
+            {briefingList.map((v) => (
               <VideoCard key={v.id} video={v} />
             ))}
           </div>

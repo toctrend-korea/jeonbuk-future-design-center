@@ -1,9 +1,12 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Mail, Phone, MapPin } from 'lucide-react';
 
 export default function Footer() {
+  const pathname = usePathname();
+  if (pathname?.startsWith('/admin')) return null;
   return (
     <footer className="bg-navy text-white/80">
       <div className="container-page grid gap-10 py-14 md:grid-cols-3">
@@ -17,12 +20,14 @@ export default function Footer() {
           <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-white/60">
             전북미래설계센터는 전북펀드7조포럼과 함께 전북의 미래를 디자인하고 실행합니다.
           </p>
-          <Link
-            href="/about"
+          <a
+            href="http://jb7fund.co.kr/"
+            target="_blank"
+            rel="noreferrer"
             className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-cyan hover:underline"
           >
             포럼 소개 보기 →
-          </Link>
+          </a>
         </div>
 
         <div>

@@ -1,22 +1,35 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import PageHero from '@/components/PageHero';
 import ProjectCard from '@/components/ProjectCard';
-import { projects } from '@/data/projects';
+import { projects as initialProjects } from '@/data/projects';
 
 const FILTERS = ['전체', '진행중', '기획중', '설계중', '협의중'];
 
 export default function ProjectsPage() {
+  const [projectList, setProjectList] = useState(initialProjects);
   const [filter, setFilter] = useState('전체');
-  const list = filter === '전체' ? projects : projects.filter((p) => p.status === filter);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('admin_data_projects');
+      if (saved) {
+        try {
+          setProjectList(JSON.parse(saved));
+        } catch (e) {}
+      }
+    }
+  }, []);
+
+  const list = filter === '전체' ? projectList : projectList.filter((p) => p.status === filter);
 
   return (
     <>
       <PageHero
         eyebrow="Projects"
         title="프로젝트(P)"
-        desc="전북미래설계센터가 기획하고 추진하는 8개 핵심 프로젝트입니다."
+        desc="전북미래설계센터가 기획하고 추진하는 핵심 프로젝트입니다."
       />
 
       <section className="section-py bg-white">

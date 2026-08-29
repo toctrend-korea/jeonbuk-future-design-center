@@ -1,16 +1,39 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { CalendarDays } from 'lucide-react';
 import PageHero from '@/components/PageHero';
 import ProgressBar from '@/components/ProgressBar';
 import StatusBadge from '@/components/StatusBadge';
 import UpdateList from '@/components/UpdateList';
-import { projects } from '@/data/projects';
-import { updates, monthlyStatus } from '@/data/updates';
-
-export const metadata = { title: '진행현황 | 전북미래설계센터' };
+import { projects as initialProjects } from '@/data/projects';
+import { updates as initialUpdates } from '@/data/updates';
 
 export default function StatusPage() {
-  const avg = Math.round(projects.reduce((s, p) => s + p.progress, 0) / projects.length);
+  const [projectList, setProjectList] = useState(initialProjects);
+  const [updateList, setUpdateList] = useState(initialUpdates);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const savedProj = localStorage.getItem('admin_data_projects');
+      const savedUpd = localStorage.getItem('admin_data_updates');
+      if (savedProj) {
+        try {
+          setProjectList(JSON.parse(savedProj));
+        } catch (e) {}
+      }
+      if (savedUpd) {
+        try {
+          setUpdateList(JSON.parse(savedUpd));
+        } catch (e) {}
+      }
+    }
+  }, []);
+
+  const avg = Math.round(
+    projectList.reduce((s, p) => s + (p.progress || 0), 0) / (projectList.length || 1)
+  );
 
   return (
     <>
@@ -31,7 +54,7 @@ export default function StatusPage() {
             </div>
 
             <ul className="space-y-5">
-              {projects.map((p) => (
+              {projectList.map((p) => (
                 <li key={p.id} className="card p-4">
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                     <Link
@@ -56,29 +79,7 @@ export default function StatusPage() {
             <div>
               <h2 className="mb-4 text-lg font-bold text-navy">최근 활동</h2>
               <div className="card p-5">
-                <UpdateList items={updates} />
-              </div>
-            </div>
-
-            <div>
-              <h2 className="mb-4 flex items-center gap-2 text-lg font-bold text-navy">
-                <CalendarDays size={18} className="text-primary" />
-                월간 업데이트 ({monthlyStatus.month})
-              </h2>
-              <div className="card p-5">
-                <p className="mb-4 text-[13px] text-slate-500">
-                  이번 달 전체 평균 추진율{' '}
-                  <span className="font-bold text-primary">{monthlyStatus.overallProgress}%</span>
-                </p>
-                <ul className="space-y-3">
-                  {monthlyStatus.events.map((e) => (
-                    <li key={e.label} className="flex items-center gap-3 text-[13px]">
-                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                      <span className="shrink-0 text-slate-400">{e.date}</span>
-                      <span className="text-navy">{e.label}</span>
-                    </li>
-                  ))}
-                </ul>
+                <UpdateList items={updateList} />
               </div>
             </div>
           </div>

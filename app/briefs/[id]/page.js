@@ -1,19 +1,29 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { FileText, FileDown } from 'lucide-react';
-import { getBriefById, briefs } from '@/data/briefs';
+import { getBriefById, briefs as initialBriefs } from '@/data/briefs';
 
-export function generateStaticParams() {
-  return briefs.map((b) => ({ id: b.id }));
-}
+export default function BriefDetailPage() {
+  const params = useParams();
+  const initialData = getBriefById(params.id?.toUpperCase());
+  const [brief, setBrief] = useState(initialData);
 
-export function generateMetadata({ params }) {
-  const brief = getBriefById(params.id?.toUpperCase());
-  return { title: brief ? `${brief.title} | 전북미래설계센터` : '브리프' };
-}
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('admin_data_briefs');
+      if (saved) {
+        try {
+          const list = JSON.parse(saved);
+          const found = list.find((b) => b.id?.toUpperCase() === params.id?.toUpperCase());
+          if (found) setBrief(found);
+        } catch (e) {}
+      }
+    }
+  }, [params.id]);
 
-export default function BriefDetailPage({ params }) {
-  const brief = getBriefById(params.id?.toUpperCase());
   if (!brief) return notFound();
 
   return (
@@ -49,38 +59,43 @@ export default function BriefDetailPage({ params }) {
       </div>
 
       <section className="section-py bg-white">
-        <div className="container-page max-w-2xl">
-          <p className="text-[15px] font-semibold text-navy">{brief.summary}</p>
-          <p className="mt-5 text-[14px] leading-loose text-slate-600">{brief.body}</p>
+        <div className="container-page max-w-3xl space-y-10">
+          <div>
+            <h2 className="text-lg font-bold text-navy">개요</h2>
+            <p className="mt-3 text-[14px] leading-relaxed text-slate-600">{brief.summary}</p>
+            {brief.body && (
+              <p className="mt-4 text-[13.5px] leading-relaxed text-slate-500">{brief.body}</p>
+            )}
+            {brief.keywords?.length > 0 && (
+              <div className="mt-5 flex flex-wrap gap-2">
+                {brief.keywords.map((k) => (
+                  <span
+                    key={k}
+                    className="rounded-full bg-surface px-3 py-1 text-[12px] font-semibold text-slate-500"
+                  >
+                    #{k}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
 
           {brief.vision && (
-            <div className="mt-8 rounded-xl border border-slate-100 bg-surface px-5 py-4">
-              <p className="text-[11px] font-bold text-primary">연구 비전</p>
-              <p className="mt-1.5 text-[13.5px] font-semibold leading-relaxed text-navy">
-                “{brief.vision}”
-              </p>
-              {brief.keywords?.length > 0 && (
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {brief.keywords.map((k) => (
-                    <span
-                      key={k}
-                      className="rounded-full bg-white px-3 py-1 text-[11.5px] font-semibold text-slate-500"
-                    >
-                      #{k}
-                    </span>
-                  ))}
-                </div>
-              )}
+            <div className="rounded-xl border border-primary/20 bg-primary/5 p-6">
+              <h3 className="text-[13px] font-bold uppercase tracking-wider text-primary">
+                추진 비전
+              </h3>
+              <p className="mt-2 text-[15px] font-bold text-navy">{brief.vision}</p>
             </div>
           )}
 
           {brief.background?.length > 0 && (
-            <div className="mt-8">
-              <h3 className="text-[15px] font-bold text-navy">현재 상황 및 배경</h3>
-              <ul className="mt-3 space-y-1.5">
-                {brief.background.map((b, i) => (
+            <div>
+              <h3 className="text-[15px] font-bold text-navy">정책 배경 및 현황 한계</h3>
+              <ul className="mt-3 space-y-2">
+                {brief.background.map((bg, i) => (
                   <li key={i} className="text-[13px] leading-relaxed text-slate-600">
-                    · {b}
+                    · {bg}
                   </li>
                 ))}
               </ul>
@@ -88,28 +103,29 @@ export default function BriefDetailPage({ params }) {
           )}
 
           {brief.keyQuestions?.length > 0 && (
-            <div className="mt-8">
-              <h3 className="text-[15px] font-bold text-navy">핵심 연구 질문</h3>
-              <ul className="mt-3 space-y-1.5">
+            <div>
+              <h3 className="text-[15px] font-bold text-navy">핵심 질문 및 쟁점</h3>
+              <ol className="mt-3 space-y-2.5">
                 {brief.keyQuestions.map((q, i) => (
-                  <li key={i} className="text-[13px] leading-relaxed text-slate-600">
-                    Q{i + 1}. {q}
+                  <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600">
+                    <span className="shrink-0 font-bold text-primary">{i + 1}.</span>
+                    <span>{q}</span>
                   </li>
                 ))}
-              </ul>
+              </ol>
             </div>
           )}
 
           {brief.effects?.length > 0 && (
-            <div className="mt-8">
+            <div>
               <h3 className="text-[15px] font-bold text-navy">기대 효과</h3>
               <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                {brief.effects.map((e, i) => (
+                {brief.effects.map((ef, i) => (
                   <li
                     key={i}
                     className="rounded-lg bg-surface px-3 py-2.5 text-[13px] text-slate-600"
                   >
-                    {e}
+                    · {ef}
                   </li>
                 ))}
               </ul>
@@ -117,9 +133,9 @@ export default function BriefDetailPage({ params }) {
           )}
 
           {brief.gallery?.length > 0 && (
-            <div className="mt-10">
+            <div>
               <h3 className="text-[15px] font-bold text-navy">자료 이미지</h3>
-              <div className="mt-4 grid gap-4 sm:grid-cols-3">
+              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {brief.gallery.map((g) => (
                   <a
                     key={g.label}
@@ -128,46 +144,15 @@ export default function BriefDetailPage({ params }) {
                     rel="noreferrer"
                     className="card block overflow-hidden"
                   >
-                    <img src={g.src} alt={g.label} className="h-36 w-full object-cover object-top" />
-                    <p className="px-3 py-2 text-[12.5px] font-semibold text-slate-500">{g.label}</p>
+                    <img src={g.src} alt={g.label} className="h-44 w-full object-cover object-top" />
+                    <p className="px-3 py-2 text-[12.5px] font-semibold text-slate-500">
+                      {g.label}
+                    </p>
                   </a>
                 ))}
               </div>
             </div>
           )}
-
-          {brief.hwp && (
-            <div className="mt-10">
-              <h3 className="text-[15px] font-bold text-navy">관련자료</h3>
-              <ul className="mt-4 divide-y divide-slate-100 rounded-xl border border-slate-100">
-                <li className="flex items-center justify-between gap-3 px-4 py-3.5">
-                  <span className="text-[13.5px] text-navy">{brief.hwp.name}</span>
-                  <a
-                    href={brief.hwp.path}
-                    download
-                    className="flex h-8 w-8 items-center justify-center rounded-md text-slate-400 hover:bg-surface hover:text-primary"
-                  >
-                    <FileDown size={16} />
-                  </a>
-                </li>
-              </ul>
-            </div>
-          )}
-
-          <div className="mt-10 flex flex-wrap gap-3">
-            {briefs
-              .filter((b) => b.id !== brief.id)
-              .slice(0, 3)
-              .map((b) => (
-                <Link
-                  key={b.id}
-                  href={`/briefs/${b.id}`}
-                  className="rounded-lg border border-slate-200 px-4 py-2.5 text-[13px] font-semibold text-navy hover:border-primary hover:text-primary"
-                >
-                  {b.id} {b.title}
-                </Link>
-              ))}
-          </div>
         </div>
       </section>
     </>
